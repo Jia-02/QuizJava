@@ -1,0 +1,82 @@
+package com.example.quiz_1140818.entity;
+
+import com.example.quiz_1140818.constants.ConstantsMessage;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
+@Entity
+@Table(name = "question")
+@IdClass(value = QuestionId.class)
+public class Question {
+
+	@Id
+	private int quizId;
+
+	@Id
+	@Column(name = "question_id")
+	private int questionId;
+
+	@Column(name = "name")
+	private String name;
+
+	// 物件 Options 轉成字串
+	@Column(name = "options_str")
+	private String optionsStr;
+
+	@Column(name = "type")
+	private String type;
+
+	@Column(name = "is_required")
+	private boolean required;
+
+	public int getQuizId() {
+		return quizId;
+	}
+
+	public void setQuizId(int quizId) {
+		this.quizId = quizId;
+	}
+
+	public int getQuestionId() {
+		return questionId;
+	}
+
+	public void setQuestionId(int questionId) {
+		this.questionId = questionId;
+	}
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String getOptionsStr() {
+		return optionsStr;
+	}
+
+	public void setOptionsStr(String optionsStr) {
+		this.optionsStr = optionsStr;
+	}
+
+	public String getType() {
+		return type;
+	}
+
+	public void setType(String type) {
+		this.type = type;
+	}
+
+	public boolean isRequired() {
+		return required;
+	}
+
+	public void setRequired(boolean required) {
+		this.required = required;
+	}
+
+}
